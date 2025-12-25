@@ -34,9 +34,14 @@ class TestGeometry(unittest.TestCase):
         self.assertIn("Error: Invalid parameters for a square", solution)
 
     def test_solve_unknown_shape(self):
-        problem = "triangle:base=5,height=10"
+        problem = "pentagon:side=5"
         solution = geometry.solve(problem)
         self.assertIn("Error: Unknown shape", solution)
+
+    def test_solve_triangle(self):
+        problem = "triangle:base=10,height=5"
+        solution = geometry.solve(problem)
+        self.assertIn("Area = 25.0", solution)
 
     def test_solve_invalid_format(self):
         problem = "square-side=5"

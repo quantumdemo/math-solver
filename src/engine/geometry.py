@@ -58,16 +58,42 @@ def solve(problem):
 
         params = dict(param.split('=') for param in params_part.split(','))
 
+def _solve_triangle(params):
+    try:
+        base = float(params['base'])
+        height = float(params['height'])
+        area = 0.5 * base * height
+        steps = [
+            f"Given a triangle with a base of {base} and a height of {height}.",
+            f"Area = 0.5 * base * height = 0.5 * {base} * {height} = {area}"
+        ]
+        final_answer = f"Area = {area}"
+        return "Area of a Triangle", "Area = 0.5 * b * h", steps, final_answer
+    except (KeyError, ValueError):
+        return None, None, None, "Error: Invalid parameters for a triangle. Please provide 'base' and 'height'."
+
+def solve(problem):
+    """
+    Solves a basic geometry problem for shapes like squares, rectangles, and circles.
+    Expected format: 'shape:param1=value1,param2=value2'
+    """
+    try:
+        shape_part, params_part = problem.split(':', 1)
+        shape = shape_part.strip().lower()
+
+        params = dict(param.split('=') for param in params_part.split(','))
+
         solvers = {
             'square': _solve_square,
             'rectangle': _solve_rectangle,
             'circle': _solve_circle,
+            'triangle': _solve_triangle,
         }
 
         solver = solvers.get(shape)
 
         if not solver:
-            return "Error: Unknown shape. Supported shapes are 'square', 'rectangle', and 'circle'."
+            return "Error: Unknown shape. Supported shapes are 'square', 'rectangle', 'circle', and 'triangle'."
 
         problem_title, formula, steps, final_answer = solver(params)
 

@@ -28,7 +28,17 @@ class TestAlgebra(unittest.TestCase):
     def test_solve_invalid_expression(self):
         problem = "2*x + a = 10"
         solution = algebra.solve(problem)
-        self.assertIn("Error: Invalid mathematical expression", solution)
+        self.assertIn("Error: This solver currently only supports equations with a single variable.", solution)
+
+    def test_solve_with_different_variable(self):
+        problem = "4*y - 10 = 2"
+        solution = algebra.solve(problem)
+        self.assertIn("Final Answer: 3", solution)
+
+    def test_solve_quadratic_equation(self):
+        problem = "x**2 - 5*x + 6 = 0"
+        solution = algebra.solve(problem)
+        self.assertIn("Final Answer: 3.0, 2.0", solution)
 
 if __name__ == '__main__':
     unittest.main()

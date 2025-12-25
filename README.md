@@ -40,6 +40,12 @@ Once you have Tesseract installed, you can install the required Python packages 
 pip install -r requirements.txt
 ```
 
+You will also need to download the `spacy` English language model:
+
+```bash
+python3 -m spacy download en_core_web_sm
+```
+
 ## Usage
 
 To run the application, execute the `main.py` script:
