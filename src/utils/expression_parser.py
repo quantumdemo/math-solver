@@ -12,6 +12,7 @@ def _validate_ast(node):
         ast.Sub,
         ast.Mult,
         ast.Div,
+        ast.Pow,
     )
     # ast.Num is deprecated, use ast.Constant
     if hasattr(ast, 'Num'):
@@ -53,6 +54,7 @@ def solve_ast_stepwise(node):
             ast.Sub: ('-', lambda a, b: a - b),
             ast.Mult: ('*', lambda a, b: a * b),
             ast.Div: ('/', lambda a, b: a / b),
+            ast.Pow: ('**', lambda a, b: a ** b),
         }
         op_symbol, op_func = op_map.get(type(node.op), ('?', lambda a, b: 0))
 

@@ -27,5 +27,22 @@ class TestNumberSystems(unittest.TestCase):
         solution = number_systems.solve(problem)
         self.assertIn("Error: Invalid expression", solution)
 
+    def test_solve_with_powers(self):
+        problem = "2 ** 3"
+        solution = number_systems.solve(problem)
+        self.assertIn("Final Answer: 8", solution)
+        self.assertIn("Steps:", solution)
+
+    def test_solve_base_conversion(self):
+        problem = "convert:value=10,from_base=10,to_base=2"
+        solution = number_systems.solve(problem)
+        self.assertIn("Final Answer: 1010", solution)
+        self.assertIn("Steps:", solution)
+
+    def test_solve_invalid_conversion_input(self):
+        problem = "convert:value=10,from_base=10"
+        solution = number_systems.solve(problem)
+        self.assertIn("Error: Invalid parameters for base conversion", solution)
+
 if __name__ == '__main__':
     unittest.main()

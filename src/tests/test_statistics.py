@@ -29,5 +29,17 @@ class TestStatistics(unittest.TestCase):
         solution = statistics.solve(problem)
         self.assertIn("Error: Invalid input", solution)
 
+    def test_solve_grouped_data(self):
+        problem = "grouped:intervals=0-10,10-20,20-30;frequencies=5,8,2"
+        solution = statistics.solve(problem)
+        self.assertIn("Mean ≈ 13.00", solution)
+        self.assertIn("Modal Class = 10.0-20.0", solution)
+        self.assertIn("Median Class = 10.0-20.0", solution)
+
+    def test_solve_invalid_grouped_data(self):
+        problem = "grouped:intervals=0-10,10-20;frequencies=5"
+        solution = statistics.solve(problem)
+        self.assertIn("Error: The number of intervals must match the number of frequencies.", solution)
+
 if __name__ == '__main__':
     unittest.main()
